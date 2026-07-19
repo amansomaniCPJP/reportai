@@ -207,10 +207,12 @@ function handleSignup() {
     document.getElementById('emailInput').focus();
     return;
   }
+  const formId = '1FAIpQLScTM1DAKSJXM5vMidTI4SJnX7qYr4ilxRT4rG2a8qjVnyjZ-g';
+  const entryId = 'entry.1281878196';
+  const url = `https://docs.google.com/forms/d/e/${formId}/formResponse?${entryId}=${encodeURIComponent(email)}&submit=Submit`;
+  fetch(url, { method: 'POST', mode: 'no-cors' });
   document.getElementById('signupForm').style.display = 'none';
   document.getElementById('successMsg').style.display = 'block';
-  // In production, send this to a Google Form or Airtable
-  console.log('Signup:', email);
 }
 document.getElementById('emailInput').addEventListener('keydown', function(e) {
   if (e.key === 'Enter') handleSignup();
