@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReportAI — Field Sales Reports in 2 Minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#f9f8f5;color:#1a1a18;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{max-width:680px;margin:0 auto;padding:0 24px}
+
+nav{padding:20px 0;border-bottom:0.5px solid #e0deda}
+nav .inner{display:flex;align-items:center;justify-content:space-between;max-width:680px;margin:0 auto;padding:0 24px}
+.logo{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;color:#1a1a18;letter-spacing:-0.02em}
+.logo span{color:#0F6E56}
+.nav-badge{font-size:12px;background:#E1F5EE;color:#0F6E56;border:0.5px solid #9FE1CB;padding:4px 12px;border-radius:20px;font-weight:500}
+
+.hero{padding:72px 0 56px;text-align:center}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:#0F6E56;letter-spacing:0.08em;margin-bottom:24px;display:inline-block;background:#E1F5EE;padding:6px 16px;border-radius:20px;border:0.5px solid #9FE1CB}
+.hero h1{font-size:48px;font-weight:600;line-height:1.1;letter-spacing:-0.03em;margin-bottom:20px;color:#0e0e0c}
+.hero h1 em{font-style:normal;color:#0F6E56}
+.hero-sub{font-size:17px;color:#666661;max-width:480px;margin:0 auto 40px;line-height:1.7}
+
+.demo-card{background:#fff;border:0.5px solid #e0deda;border-radius:14px;padding:28px;margin:0 auto 40px;max-width:560px;text-align:left}
+.demo-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#999994;letter-spacing:0.08em;margin-bottom:10px}
+.demo-voice{background:#f2f1ee;border-radius:8px;padding:14px 16px;font-size:14px;color:#555551;line-height:1.6;margin-bottom:16px;border-left:3px solid #9FE1CB}
+.demo-arrow{text-align:center;color:#0F6E56;font-size:20px;margin-bottom:16px}
+.demo-report{background:#f9f8f5;border-radius:8px;padding:16px;border:0.5px solid #e0deda}
+.demo-report-row{display:flex;gap:12px;margin-bottom:8px;font-size:13px}
+.demo-report-row:last-child{margin-bottom:0}
+.demo-report-key{color:#999994;min-width:110px;font-weight:500}
+.demo-report-val{color:#1a1a18}
+
+.signup-form{max-width:440px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.signup-form input{flex:1;min-width:220px;padding:12px 16px;border:0.5px solid #d0cec9;border-radius:8px;font-size:15px;background:#fff;color:#1a1a18;outline:none;font-family:'Inter',sans-serif}
+.signup-form input:focus{border-color:#0F6E56}
+.signup-form input::placeholder{color:#b0aea9}
+.btn-cta{background:#0F6E56;color:#fff;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:500;border:none;cursor:pointer;transition:background 0.2s;font-family:'Inter',sans-serif;white-space:nowrap}
+.btn-cta:hover{background:#085041}
+.form-note{font-size:12px;color:#b0aea9;text-align:center;margin-top:10px}
+
+.success-msg{display:none;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:8px;padding:16px 20px;text-align:center;color:#0F6E56;font-size:14px;font-weight:500;max-width:440px;margin:0 auto}
+
+.how{padding:64px 0;border-top:0.5px solid #e0deda}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#0F6E56;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:36px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:0.5px solid #e0deda;border-radius:10px;padding:22px}
+.step-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:#0F6E56;margin-bottom:10px}
+.step-title{font-size:15px;font-weight:500;color:#0e0e0c;margin-bottom:6px}
+.step-desc{font-size:13px;color:#888884;line-height:1.6}
+
+.problems{padding:56px 0;border-top:0.5px solid #e0deda;background:#fff}
+.problems-inner{max-width:680px;margin:0 auto;padding:0 24px}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.problem-item{background:#f9f8f5;border-radius:8px;padding:16px 18px;border:0.5px solid #e8e6e1}
+.problem-item.bad{border-left:3px solid #F09995}
+.problem-item.good{border-left:3px solid #9FE1CB}
+.problem-tag{font-size:11px;font-weight:500;margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.problem-item.bad .problem-tag{color:#A32D2D}
+.problem-item.good .problem-tag{color:#0F6E56}
+.problem-text{font-size:13px;color:#555551;line-height:1.5}
+
+.pricing{padding:64px 0;border-top:0.5px solid #e0deda}
+.price-card{background:#fff;border:0.5px solid #e0deda;border-radius:12px;padding:28px;max-width:360px;margin:0 auto;text-align:center}
+.price-amount{font-size:42px;font-weight:600;color:#0e0e0c;letter-spacing:-0.03em}
+.price-amount span{font-size:18px;font-weight:400;color:#888884}
+.price-period{font-size:14px;color:#888884;margin-bottom:20px}
+.price-features{list-style:none;text-align:left;margin-bottom:24px}
+.price-features li{font-size:14px;color:#555551;padding:6px 0;border-bottom:0.5px solid #f0ede8;display:flex;align-items:center;gap:8px}
+.price-features li:last-child{border-bottom:none}
+.price-features li::before{content:'✓';color:#0F6E56;font-weight:600;font-size:13px}
+.early-badge{background:#E1F5EE;color:#0F6E56;font-size:12px;padding:4px 12px;border-radius:20px;border:0.5px solid #9FE1CB;display:inline-block;margin-bottom:16px;font-weight:500}
+
+.footer{padding:32px 0;border-top:0.5px solid #e0deda;text-align:center}
+.footer p{font-family:'JetBrains Mono',monospace;font-size:12px;color:#b0aea9}
+
+@media(max-width:600px){
+  .hero h1{font-size:34px}
+  .steps{grid-template-columns:1fr}
+  .problem-grid{grid-template-columns:1fr}
+  .signup-form{flex-direction:column}
+  .signup-form input{min-width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="logo">Report<span>AI</span></span>
+    <span class="nav-badge">Early Access Open</span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <span class="hero-eyebrow">// for field sales teams</span>
+    <h1>Visit reports in<br><em>2 minutes.</em><br>Not 30.</h1>
+    <p class="hero-sub">Your reps speak for 2 minutes after each school visit. AI writes the full structured report. Manager sees it instantly on the dashboard.</p>
+
+    <div class="demo-card">
+      <p class="demo-label">// rep speaks after visit</p>
+      <div class="demo-voice">
+        "Met principal Sharma at DPS Andheri. He's interested in the Grade 6 maths program. School has 800 students. Wants a demo next Thursday. Follow up needed."
+      </div>
+      <div class="demo-arrow">↓ AI generates report</div>
+      <div class="demo-report">
+        <div class="demo-report-row"><span class="demo-report-key">School</span><span class="demo-report-val">DPS Andheri</span></div>
+        <div class="demo-report-row"><span class="demo-report-key">Contact</span><span class="demo-report-val">Principal Sharma</span></div>
+        <div class="demo-report-row"><span class="demo-report-key">Interest</span><span class="demo-report-val">Grade 6 maths program</span></div>
+        <div class="demo-report-row"><span class="demo-report-key">School size</span><span class="demo-report-val">~800 students</span></div>
+        <div class="demo-report-row"><span class="demo-report-key">Next step</span><span class="demo-report-val">Demo — Thursday</span></div>
+        <div class="demo-report-row"><span class="demo-report-key">Status</span><span class="demo-report-val">Follow-up required</span></div>
+      </div>
+    </div>
+
+    <div class="signup-form" id="signupForm">
+      <input type="email" id="emailInput" placeholder="your@email.com" />
+      <button class="btn-cta" onclick="handleSignup()">Get early access</button>
+    </div>
+    <div class="success-msg" id="successMsg">
+      ✓ You're on the list! We'll reach out within 24 hours.
+    </div>
+    <p class="form-note">Free during beta · No credit card needed · ₹499/rep/month after launch</p>
+  </div>
+</section>
+
+<section class="how">
+  <div class="container">
+    <p class="section-label">how it works</p>
+    <div class="steps">
+      <div class="step">
+        <p class="step-num">01</p>
+        <p class="step-title">Rep visits school</p>
+        <p class="step-desc">After the visit, they open the app and speak for 2 minutes about what happened.</p>
+      </div>
+      <div class="step">
+        <p class="step-num">02</p>
+        <p class="step-title">AI writes the report</p>
+        <p class="step-desc">The voice note is processed instantly — structured into a full visit report with key fields filled in.</p>
+      </div>
+      <div class="step">
+        <p class="step-num">03</p>
+        <p class="step-title">Manager sees it live</p>
+        <p class="step-desc">Reports hit the manager dashboard in real time. Filter by rep, school, date, or status.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="problems">
+  <div class="problems-inner">
+    <p class="section-label" style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0F6E56;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:36px">before vs after</p>
+    <div class="problem-grid">
+      <div class="problem-item bad">
+        <p class="problem-tag">before</p>
+        <p class="problem-text">Reps spend 30 min writing reports after every visit. Half the details are forgotten or skipped.</p>
+      </div>
+      <div class="problem-item good">
+        <p class="problem-tag">after</p>
+        <p class="problem-text">2-minute voice note → full report. Reps do more visits. Managers get better data.</p>
+      </div>
+      <div class="problem-item bad">
+        <p class="problem-tag">before</p>
+        <p class="problem-text">Manager chases reps for updates. No visibility on what's happening in the field.</p>
+      </div>
+      <div class="problem-item good">
+        <p class="problem-tag">after</p>
+        <p class="problem-text">Live dashboard. See every visit, every school, every follow-up — in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container">
+    <p class="section-label" style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0F6E56;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:36px">pricing</p>
+    <div class="price-card">
+      <span class="early-badge">Early Access — Free Beta</span>
+      <div class="price-amount">₹499 <span>/rep</span></div>
+      <p class="price-period">per month after launch</p>
+      <ul class="price-features">
+        <li>Unlimited voice-to-report generation</li>
+        <li>Manager analytics dashboard</li>
+        <li>GPS-verified check-ins</li>
+        <li>PDF export and school database</li>
+        <li>Free during beta — no card needed</li>
+      </ul>
+      <button class="btn-cta" style="width:100%" onclick="document.getElementById('emailInput').focus();window.scrollTo({top:0,behavior:'smooth'})">Get early access →</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>ReportAI · Built by Aman Somani · amansomani58@gmail.com</p>
+</footer>
+
+<script>
+function handleSignup() {
+  const email = document.getElementById('emailInput').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('emailInput').style.borderColor = '#E24B4A';
+    document.getElementById('emailInput').focus();
+    return;
+  }
+  document.getElementById('signupForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+  // In production, send this to a Google Form or Airtable
+  console.log('Signup:', email);
+}
+document.getElementById('emailInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') handleSignup();
+});
+</script>
+
+</body>
+</html>
